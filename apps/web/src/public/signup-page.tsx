@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import AuthLayout from "@/public/components/AuthLayout";
-import { LOCAL_DEMO_CHALLENGE_KEY, registerCustomer } from "@/api/auth.api";
+import { LOCAL_DEMO_CHALLENGE_KEY, VERIFICATION_EMAIL_KEY, registerCustomer } from "@/api/auth.api";
 import { Button } from "@/components/portal-ui/button";
 import { Input } from "@/components/portal-ui/input";
 
@@ -314,6 +314,7 @@ export default function SignupPage() {
       };
 
       const customer = await registerCustomer(input);
+      sessionStorage.setItem(VERIFICATION_EMAIL_KEY, customer.email);
       if (customer.demoChallenge) {
         sessionStorage.setItem(LOCAL_DEMO_CHALLENGE_KEY, customer.demoChallenge);
       } else {
@@ -321,7 +322,8 @@ export default function SignupPage() {
       }
 
       router.push(
-        customer.demoChallenge ? "/verify-email?demo=1" : `/verify-email?customerId=${encodeURIComponent(customer.id)}`
+        customer.demoChallenge ? "/verify-email?demo=1"
+          : customer.verificationEmailSent === false ? "/verify-email?delivery=failed" : "/verify-email"
       );
     } catch (err) {
       setError(

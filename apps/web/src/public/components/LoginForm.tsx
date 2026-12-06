@@ -164,6 +164,11 @@ export default function LoginForm({
               className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700"
             >
               {error}
+              {!admin && error === "Please verify your email first." && (
+                <Link href="/verify-email" className="ml-1 font-semibold underline">
+                  Verify your email
+                </Link>
+              )}
             </div>
           )}
 

@@ -10,6 +10,7 @@ import type {
 } from "@/types/auth";
 
 export const LOCAL_DEMO_CHALLENGE_KEY = "surreil:local-otp";
+export const VERIFICATION_EMAIL_KEY = "surreil:verification-email";
 
 export const AUTH_EVENT = "sorreil:auth-updated";
 
@@ -114,10 +115,12 @@ export async function listRegisteredCustomers():
   );
 }
 
+type RegistrationResult = RegisteredCustomer & { demoChallenge?: string; verificationEmailSent?: boolean };
+
 export async function registerCustomer(
   input: RegistrationInput & { password: string }
-): Promise<RegisteredCustomer & { demoChallenge?: string }> {
-  const customer = await api<RegisteredCustomer & { demoChallenge?: string }>(
+): Promise<RegistrationResult> {
+  const customer = await api<RegistrationResult>(
     "/auth/register",
     {
       method: "POST",
@@ -133,12 +136,12 @@ export async function registerCustomer(
   return customer;
 }
 
-export async function verifyEmail(token: string) {
+export async function verifyEmail(input: { token: string } | { email: string; code: string }) {
   const result = await api<RegisteredCustomer>(
     "/auth/verify-email",
     {
       method: "POST",
-      body: { token },
+      body: "token" in input ? input : { ...input, email: input.email.trim().toLowerCase() },
     }
   );
 
