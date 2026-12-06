@@ -1,0 +1,1 @@
+export interface Customer { id:string; mailbox:string; name:string; initials:string; type:'Personal'|'Business'; email:string; phone:string; registered:string; status:'Active'|'Pending Verification'|'Suspended' }

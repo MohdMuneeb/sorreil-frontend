@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import './portal.css';
+
+@theme {
+  --color-navy: #0a1f44;
+  --color-orange: #ff6a00;
+  --color-ink: #000000;
+  --color-light: #f2f2f2;
+  --color-navy-soft: #eaf0fa;
+  --color-orange-dark: #873800;
+  --color-success: #17643c;
+  --color-primary: var(--color-orange);
+  --color-primary-foreground: var(--color-ink);
+  --color-secondary: var(--color-navy);
+  --color-secondary-foreground: #fff;
+  --color-background: #fff;
+  --color-accent: var(--color-navy-soft);
+  --color-accent-foreground: var(--color-navy);
+  --color-input: #aab4c5;
+  --color-ring: var(--color-navy);
+  --color-muted-foreground: #4f5d72;
+  --color-destructive: #a81729;
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-light);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .field {
+    @apply min-h-11 min-w-0 rounded-lg border border-input bg-white px-3 py-2 text-sm text-navy disabled:opacity-50;
+  }
+  .panel {
+    @apply rounded-xl border border-navy/10 bg-white p-4 shadow-sm sm:p-6;
+  }
+}
